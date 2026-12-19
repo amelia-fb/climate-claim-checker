@@ -1,0 +1,7 @@
+datasets>=2.18
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+sentence-transformers>=2.6
+matplotlib>=3.8
+pytest>=8.0
