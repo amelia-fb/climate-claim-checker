@@ -28,11 +28,19 @@ class TfidfRetriever:
 class DenseRetriever:
     name = "minilm"
 
-    def __init__(self, pool: list[str], model_name: str = DENSE_MODEL):
+    def __init__(self, pool: list[str], model_name: str = DENSE_MODEL, cache: str | None = None):
+        """cache: optional .npy path to reuse pool embeddings between runs."""
+        import os
+
         from sentence_transformers import SentenceTransformer
 
         self.model = SentenceTransformer(model_name, device="cpu")
-        self.matrix = self._encode(pool)
+        if cache and os.path.exists(cache):
+            self.matrix = np.load(cache)
+        if not (cache and os.path.exists(cache)) or len(self.matrix) != len(pool):
+            self.matrix = self._encode(pool)
+            if cache:
+                np.save(cache, self.matrix)
 
     def _encode(self, texts: list[str]) -> np.ndarray:
         return self.model.encode(texts, batch_size=64, normalize_embeddings=True)
