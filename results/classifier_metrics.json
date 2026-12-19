@@ -1,0 +1,13 @@
+{
+  "majority_macro_f1": 0.149,
+  "claim_only_macro_f1": 0.436,
+  "claim_evidence_concat_macro_f1": 0.28,
+  "claim_evidence_weighted_macro_f1": 0.345,
+  "cv_macro_f1_by_evidence_weight": {
+    "0.0": 0.349,
+    "0.3": 0.342,
+    "0.5": 0.353,
+    "1.0": 0.36
+  },
+  "chosen_evidence_weight": 1.0
+}

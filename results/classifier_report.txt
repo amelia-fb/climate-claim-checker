@@ -1,0 +1,10 @@
+                 precision    recall  f1-score   support
+
+       SUPPORTS       0.52      0.58      0.55       131
+        REFUTES       0.31      0.31      0.31        51
+NOT_ENOUGH_INFO       0.39      0.39      0.39        95
+       DISPUTED       0.18      0.10      0.12        31
+
+       accuracy                           0.43       308
+      macro avg       0.35      0.35      0.34       308
+   weighted avg       0.41      0.43      0.42       308
