@@ -40,6 +40,22 @@ def main() -> pd.DataFrame:
             row[f"hit@{k}"] = round(hit, 3)
         rows.append(row)
 
+    # cross-encoder rerank of the hybrid top-50 (scores cached by python -m claimcheck.verdict)
+    from claimcheck.verdict import compute_scores
+    from claimcheck.nli import rerank
+
+    all_gold = [[index[e.evidence_id] for e in c.evidences] for c in claims]
+    sc = compute_scores(claims, pool, all_gold)
+    pos = {c.claim_id: i for i, c in enumerate(claims)}
+    rows_te = [pos[c.claim_id] for c in test]
+    ranked = rerank(sc["cand"], sc["rel"])[rows_te]
+    row = {"retriever": "hybrid top-50 + MS MARCO MiniLM rerank", "query_secs": None}
+    for k in KS:
+        rec, hit = recall_at_k(ranked, gold, k)
+        row[f"recall@{k}"] = round(rec, 3)
+        row[f"hit@{k}"] = round(hit, 3)
+    rows.append(row)
+
     df = pd.DataFrame(rows)
     RESULTS.mkdir(exist_ok=True)
     df.to_csv(RESULTS / "retrieval.csv", index=False)
