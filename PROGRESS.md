@@ -11,8 +11,8 @@
 ## Next
 - All 5 planned steps done. Ideas: NLI cross-encoder for the verdict, bootstrap confidence intervals, tune hybrid alpha by CV.
 
-## Not done
-- GitHub repo not created / nothing pushed yet: waiting for Maya's OK.
+## GitHub
+- On GitHub as a PRIVATE repo: amelia-fb/climate-claim-checker (pushed 2026-12-20). Keep it private.
 
 ## How to resume
 ```bash
