@@ -14,7 +14,7 @@
 - Ideas: fine-tune the NLI model on Climate-FEVER evidence labels (needs a GPU), tune hybrid alpha by CV, bootstrap CIs for the baseline rows.
 
 ## GitHub
-- On GitHub as a PRIVATE repo: amelia-fb/climate-claim-checker (pushed 2026-12-20). Keep it private.
+- On GitHub as a PUBLIC repo: amelia-fb/climate-claim-checker (pushed 2026-12-20, made public 2026-12-20).
 
 ## How to resume
 ```bash
